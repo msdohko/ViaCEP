@@ -1,4 +1,3 @@
-import javax.swing.*;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URI;
@@ -9,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Principal {
+public class Principal2 {
     // Criar uma aplicação para consultar a API ViaCEP
     // Menu para o usuário informar o CEP para busca
     // Geração de um arquivo .JSON com os dados do endereço
@@ -34,7 +33,9 @@ public class Principal {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             String http = response.body();
             enderecos.add((Enderecos) http);
-            System.out.println("Endereço encontrado!");
+            ConsultaCep consultaCep = new ConsultaCep();
+            Endereco novoEndereco = consultaCep.buscaEndereco(cep);
+            System.out.println("Endereço encontrado!" + novoEndereco);
         }
 
         FileWriter buscaEndereco = new FileWriter("listaEnderecos.txt");
